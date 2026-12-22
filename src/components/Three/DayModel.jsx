@@ -2,7 +2,7 @@ import React from 'react';
 import {
     useFrame,
 } from '@react-three/fiber';
-import { useGLTF, Sky, Sparkles } from '@react-three/drei'
+import { useGLTF } from '@react-three/drei'
 import * as THREE from 'three'
 
 const DayModel = () => {
@@ -38,8 +38,6 @@ const DayModel = () => {
                 rotation={nodes.night_vase001.rotation}
             ></mesh>
             <hemisphereLight args={["#97B2CB", "#FAFAFA", 0.4]} />
-            <Sky />
-            <Sparkles speed={0.2} count={30} />
         </group>
     );
 }

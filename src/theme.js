@@ -54,11 +54,11 @@ const getDesignTokens = (mode) => ({
   },
   typography: {
     fontFamily: [
-      'Alegreya Sans SC',
+      'Alegreya Sans',
       'Roboto',
       'sans-serif'
     ].join(','),
-    fontWeightRegular: 300
+    fontWeightRegular: 400
   }
 })
 

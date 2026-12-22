@@ -1,50 +1,29 @@
 import React from 'react'
-import AppBar from "@mui/material/AppBar";
-import { Container, Toolbar, Stack, Typography, Grid, Divider, Box } from '@mui/material';
-import { styled } from "@mui/material/styles";
+import NextLink from 'next/link';
+import { useRouter } from 'next/router';
 import DarkLightModeButton from './DarkLightModeButton';
-import Link from "./Link";
-import NavMenu from "./NavMenu";
+import styles from './Layout.module.css';
+
+const LINKS = [
+    { href: "/paintings", label: "Paintings" },
+    { href: "/photographs", label: "Photographs" },
+    { href: "/about", label: "About" },
+];
 
 export default function NavBar() {
+    const { pathname } = useRouter();
     return (
-        <Box sx={{ display: "flex" }}>
-            <StyledAppBar color="transparent" position="static" >
-                <Toolbar>
-                    <Container>
-                        <NavMenu />
-                        <Grid sx={{ display: { xs: 'none', sm: 'none', md: 'flex' } }} container justifyContent="center">
-                            <Stack
-                                spacing={12}
-                                direction="row"
-                                divider={<Divider orientation="vertical" flexItem />}
-                            >
-                                <StyledLink underline="none" href="/"><Typography variant="subtitle1">Home</Typography></StyledLink>
-                                <StyledLink underline="none" href="/about"><Typography variant="subtitle1">About</Typography></StyledLink>
-                                <StyledLink underline="none" href="/paintings"><Typography variant="subtitle1">Paintings</Typography></StyledLink>
-                                <StyledLink underline="none" href="/photographs"><Typography variant="subtitle1">Photos</Typography></StyledLink>
-                            </Stack>
-                        </Grid>
-                    </Container>
-                    <DarkLightModeButton />
-                </Toolbar>
-            </StyledAppBar>
-
-        </Box>
+        <header className={styles.header}>
+            {/* The home page already carries the name at full size. */}
+            {pathname !== "/" && <NextLink href="/"><a className={styles.wordmark}>Alison Ray</a></NextLink>}
+            <nav className={styles.nav} aria-label="Main">
+                {LINKS.map(({ href, label }) => (
+                    <NextLink key={href} href={href}>
+                        <a aria-current={pathname === href ? "page" : undefined}>{label}</a>
+                    </NextLink>
+                ))}
+                <DarkLightModeButton />
+            </nav>
+        </header>
     )
 }
-
-const StyledAppBar = styled(AppBar)(({ theme }) => ({
-    "&": {
-        boxShadow: "none",
-
-    }
-}))
-
-const StyledLink = styled(Link)(({ theme }) => {
-    return {
-        '&:hover': {
-            color: theme.palette.secondary.light
-        }
-    }
-})

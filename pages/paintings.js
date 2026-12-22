@@ -1,10 +1,9 @@
-import { Container, ImageList, ImageListItem, ImageListItemBar, Stack, Typography, Box, Fade } from '@mui/material'
-import getPaintings from "../src/utils/getPaintings";
 import React from 'react'
-import Image from 'next/image';
+import Head from 'next/head';
 import { getPlaiceholder } from "plaiceholder";
-import useMediaQuery from "@mui/material/useMediaQuery";
-import { useTheme } from "@mui/material";
+import getPaintings from "../src/utils/getPaintings";
+import Gallery, { paintingCaption } from "../src/components/Gallery";
+import styles from "../src/styles/pages.module.css";
 
 export async function getStaticProps(context) {
     // load images
@@ -29,28 +28,13 @@ export async function getStaticProps(context) {
 }
 
 export default function Painting({ paintings }) {
-    const theme = useTheme();
-    const desktop = useMediaQuery(theme.breakpoints.up("lg"));
-    const tablet = useMediaQuery(theme.breakpoints.between("md", "lg"));
     return (
-        <Container maxWidth="xxl">
-            <ImageList variant="masonry" cols={desktop ? 3 : tablet ? 2 : 1} gap={20}>
-                {paintings.map(((p, idx) => (
-                    <Fade key={idx} in easing={{ enter: "1000", exit: "1000" }} unmountOnExit>
-                        <ImageListItem key={idx}>
-                            <Box sx={{ boxShadow: "0px 12px 12px -6px rgba(0, 0, 0, 0.16), 0px 0px 1px rgba(0, 0, 0, 0.4);" }}>
-                                <Image quality={100} width={p.imgWidth} height={p.imgHeight} {...p.imageProps} placeholder="blur" />
-                            </Box>
-                            <ImageListItemBar position="below" title={`${p.title} ${p.date} - ${p.forSale ? (p.sold ? "sold" : "$" + p.price) : "not for sale"}`} subtitle={
-                                <Stack>
-                                    <Typography variant="caption">{`${p.paint} on ${p.material}`}</Typography>
-                                    <Typography variant="caption">{`${p.width}cm x ${p.height}cm`}</Typography>
-                                </Stack>
-                            } />
-                        </ImageListItem>
-                    </Fade>
-                )))}
-            </ImageList>
-        </Container >
+        <div className={styles.page}>
+            <Head>
+                <title>Paintings by Alison Ray</title>
+            </Head>
+            <h1 className={styles.heading}>Paintings</h1>
+            <Gallery items={paintings} renderCaption={paintingCaption} eager={3} />
+        </div>
     )
 }

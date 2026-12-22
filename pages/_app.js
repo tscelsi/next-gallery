@@ -4,8 +4,10 @@ import Head from 'next/head';
 import CssBaseline from '@mui/material/CssBaseline';
 import { CacheProvider } from '@emotion/react';
 import createEmotionCache from '../src/utils/createEmotionCache';
+import '../src/styles/globals.css';
 import NavBar from '../src/components/NavBar';
 import MainContainer from '../src/components/MainContainer';
+import Footer from "../src/components/Footer";
 import Theme from "../src/components/Theme";
 // Client-side cache, shared for the whole session of the user in the browser.
 // const clientSideEmotionCache = createEmotionCache();
@@ -26,6 +28,7 @@ export default function MyApp(props) {
       <MainContainer>
         <Component {...pageProps} />
       </MainContainer>
+      <Footer />
       {/* </CacheProvider> */}
     </Theme>
   );
