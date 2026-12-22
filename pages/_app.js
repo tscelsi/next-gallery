@@ -14,7 +14,10 @@ import Theme from "../src/components/Theme";
 
 export default function MyApp(props) {
 
-  const { Component, emotionCache, pageProps } = props;
+  const { Component, emotionCache, pageProps, router } = props;
+
+  // The admin has its own simple layout, without the public site's navigation.
+  if (router.pathname.startsWith('/admin')) return <Component {...pageProps} />;
 
   return (
     <Theme>

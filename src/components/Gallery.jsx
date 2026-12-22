@@ -112,6 +112,7 @@ export function paintingCaption(p) {
             <p className={sold ? `${styles.muted} ${styles.sold}` : p.forSale ? undefined : styles.muted}>
                 {sold ? "Sold" : p.forSale ? (p.price ? `$${p.price}` : "For sale") : "Not for sale"}
             </p>
+            {p.description && <p className={styles.muted}>{p.description}</p>}
         </>
     )
 }

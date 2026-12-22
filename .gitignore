@@ -16,3 +16,7 @@ yarn-error.log*
 
 # Next.js
 /.next
+
+# local admin data, see src/lib/storage.js
+/.gallery-data
+/public/_uploads

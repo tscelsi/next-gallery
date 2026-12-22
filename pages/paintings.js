@@ -1,30 +1,12 @@
 import React from 'react'
 import Head from 'next/head';
-import { getPlaiceholder } from "plaiceholder";
-import getPaintings from "../src/utils/getPaintings";
+import { getGallery, REVALIDATE_SECONDS } from "../src/lib/gallery";
 import Gallery, { paintingCaption } from "../src/components/Gallery";
 import styles from "../src/styles/pages.module.css";
 
-export async function getStaticProps(context) {
-    // load images
-    const paintings = getPaintings();
-    let plaiceHolderPaintings = [];
-    for (let i = 0; i < paintings.length; i++) {
-        const p = paintings[i];
-        const { base64, img } = await getPlaiceholder(p.src)
-        plaiceHolderPaintings.push({
-            ...p,
-            imageProps: {
-                ...img,
-                blurDataURL: base64
-            }
-        })
-    }
-    return {
-        props: {
-            paintings: plaiceHolderPaintings
-        },
-    }
+export async function getStaticProps() {
+    const { paintings } = await getGallery();
+    return { props: { paintings }, revalidate: REVALIDATE_SECONDS };
 }
 
 export default function Painting({ paintings }) {
