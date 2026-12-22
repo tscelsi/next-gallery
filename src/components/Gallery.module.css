@@ -15,13 +15,19 @@
     flex: 1e4 0 0;
 }
 
+/* A short preview: always one row, two columns on phones. */
 .compact {
-    gap: 32px 20px;
+    flex-wrap: nowrap;
+    gap: 20px;
 }
 
 .item {
     flex: var(--ratio) 1 calc(var(--ratio) * var(--row));
     min-width: 0;
+}
+
+.compact .item {
+    flex-basis: 0;
 }
 
 .open {

@@ -54,14 +54,14 @@ export default function Home({ paintings, photos }) {
                     <h2>Paintings</h2>
                     <NextLink href="/paintings"><a>See all paintings</a></NextLink>
                 </div>
-                <Gallery compact rowHeight={220} items={paintings} renderCaption={paintingCaption} renderThumbCaption={shortCaption} />
+                <Gallery compact items={paintings} renderCaption={paintingCaption} renderThumbCaption={shortCaption} />
             </section>
             <section className={styles.section}>
                 <div className={styles.sectionHead}>
                     <h2>Photographs</h2>
                     <NextLink href="/photographs"><a>See all photographs</a></NextLink>
                 </div>
-                <Gallery compact rowHeight={220} items={photos} renderCaption={photoCaption} renderThumbCaption={shortCaption} />
+                <Gallery compact items={photos} renderCaption={photoCaption} renderThumbCaption={shortCaption} />
             </section>
         </>
     )
