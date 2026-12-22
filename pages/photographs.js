@@ -1,11 +1,9 @@
-import { Container, ImageList, ImageListItem, ImageListItemBar, Fade } from '@mui/material'
-import getPhotographs from "../src/utils/getPhotographs";
 import React from 'react'
-import Image from 'next/image';
+import Head from 'next/head';
 import { getPlaiceholder } from "plaiceholder";
-import useMediaQuery from "@mui/material/useMediaQuery";
-import { useTheme } from "@mui/material";
-import Masonry from '@mui/lab/Masonry';
+import getPhotographs from "../src/utils/getPhotographs";
+import Gallery, { photoCaption } from "../src/components/Gallery";
+import styles from "../src/styles/pages.module.css";
 
 export async function getStaticProps(context) {
     // load images
@@ -30,22 +28,13 @@ export async function getStaticProps(context) {
 }
 
 export default function Photography({ photos }) {
-    const theme = useTheme();
-    const desktop = useMediaQuery(theme.breakpoints.up("lg"));
     return (
-        <Container maxWidth="xl">
-            <Masonry columns={desktop ? 3 : 1}>
-                {/* <ImageList variant="masonry" cols={desktop ? 2 : 1} gap={20}> */}
-                {photos.map(((p, idx) => (
-                    <Fade key={idx} in unmountOnExit>
-                        <ImageListItem key={idx}>
-                            <Image quality={100} width={p.imgWidth} height={p.imgHeight} {...p.imageProps} placeholder="blur" />
-                            <ImageListItemBar position="below" title={p.title} />
-                        </ImageListItem>
-                    </Fade>
-                )))}
-                {/* </ImageList> */}
-            </Masonry>
-        </Container>
+        <div className={styles.page}>
+            <Head>
+                <title>Photographs by Alison Ray</title>
+            </Head>
+            <h1 className={styles.heading}>Photographs</h1>
+            <Gallery items={photos} renderCaption={photoCaption} rowHeight={310} eager={3} />
+        </div>
     )
 }

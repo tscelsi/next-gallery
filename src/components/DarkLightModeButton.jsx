@@ -1,14 +1,21 @@
 import React from 'react'
-import Brightness1Icon from '@mui/icons-material/Brightness1';
-import Brightness3Icon from '@mui/icons-material/Brightness3';
-import { useTheme } from "@mui/material";
-import IconButton from '@mui/material/IconButton';
+import LightModeOutlinedIcon from '@mui/icons-material/LightModeOutlined';
+import DarkModeOutlinedIcon from '@mui/icons-material/DarkModeOutlined';
+import { useTheme } from "@mui/material/styles";
 import { ColourModeContext } from './Theme';
+import styles from './Layout.module.css';
 
 export default function DarkLightModeButton() {
-    const theme = useTheme();
-    const colourMode = React.useContext(ColourModeContext)
-    return <IconButton aria-label="delete" onClick={colourMode.toggleColorMode}>
-        {theme.palette.mode === "dark" ? <Brightness1Icon /> : <Brightness3Icon />}
-    </IconButton>
+    const dark = useTheme().palette.mode === "dark";
+    const { toggleColorMode } = React.useContext(ColourModeContext)
+    return (
+        <button
+            type="button"
+            className={styles.toggle}
+            aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+            onClick={toggleColorMode}
+        >
+            {dark ? <LightModeOutlinedIcon /> : <DarkModeOutlinedIcon />}
+        </button>
+    )
 }
