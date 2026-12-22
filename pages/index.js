@@ -3,28 +3,20 @@ import Head from 'next/head';
 import Image from 'next/image';
 import NextLink from 'next/link';
 import dynamic from 'next/dynamic';
-import { getPlaiceholder } from "plaiceholder";
 import { useTheme } from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import Gallery, { paintingCaption, photoCaption, shortCaption } from "../src/components/Gallery";
-import getPaintings from "../src/utils/getPaintings";
-import getPhotographs from "../src/utils/getPhotographs";
+import { getGallery, REVALIDATE_SECONDS } from "../src/lib/gallery";
 import styles from "../src/styles/pages.module.css";
 
 const Scene = dynamic(() => import("../src/components/Three/Scene"), { ssr: false });
 
-const withPlaceholder = async (item) => {
-    const { base64, img } = await getPlaiceholder(item.src);
-    return { ...item, imageProps: { ...img, blurDataURL: base64 } };
-}
-
 export async function getStaticProps() {
+    const { paintings, photographs } = await getGallery();
     return {
-        props: {
-            paintings: await Promise.all(getPaintings().slice(0, 4).map(withPlaceholder)),
-            photos: await Promise.all(getPhotographs().slice(0, 4).map(withPlaceholder)),
-        },
-    }
+        props: { paintings: paintings.slice(0, 4), photos: photographs.slice(0, 4) },
+        revalidate: REVALIDATE_SECONDS,
+    };
 }
 
 export default function Home({ paintings, photos }) {

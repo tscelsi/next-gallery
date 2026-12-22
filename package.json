@@ -19,16 +19,21 @@
     "@mui/material": "latest",
     "@react-three/drei": "^9.13.2",
     "@react-three/fiber": "^8.0.26",
+    "@vercel/blob": "2.9.0",
     "next": "latest",
     "plaiceholder": "^2.3.0",
     "prop-types": "latest",
     "react": "latest",
     "react-dom": "latest",
+    "sharp": "^0.30.7",
     "styled-components": "^5.3.5",
     "three": "^0.141.0"
   },
   "devDependencies": {
     "eslint": "latest",
     "eslint-config-next": "latest"
+  },
+  "engines": {
+    "node": "22.x"
   }
 }
