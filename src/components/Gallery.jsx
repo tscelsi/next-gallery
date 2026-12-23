@@ -67,11 +67,11 @@ function Viewer({ items, index, onChange, onClose, renderCaption }) {
     )
 }
 
-export default function Gallery({ items, renderCaption, renderThumbCaption = renderCaption, rowHeight = 360, compact = false, eager = 0 }) {
+export default function Gallery({ items, renderCaption, renderThumbCaption = renderCaption, rowHeight = "clamp(240px, 25vw, 360px)", compact = false, eager = 0 }) {
     const [current, setCurrent] = React.useState(null);
     return (
         <>
-            <ul className={compact ? `${styles.rows} ${styles.compact}` : styles.rows} style={{ "--row": `${rowHeight}px` }}>
+            <ul className={compact ? `${styles.rows} ${styles.compact}` : styles.rows} style={{ "--row": rowHeight }}>
                 {items.map((item, idx) => (
                     <li key={item.key ?? idx} className={styles.item} style={{ "--ratio": ratioOf(item) }}>
                         <button type="button" className={styles.open} aria-label={`View ${item.title}`} onClick={() => setCurrent(idx)}>

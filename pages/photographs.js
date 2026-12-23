@@ -16,7 +16,7 @@ export default function Photography({ photos }) {
                 <title>Photographs by Alison Ray</title>
             </Head>
             <h1 className={styles.heading}>Photographs</h1>
-            <Gallery items={photos} renderCaption={photoCaption} rowHeight={310} eager={3} />
+            <Gallery items={photos} renderCaption={photoCaption} rowHeight="clamp(200px, 21vw, 310px)" eager={3} />
         </div>
     )
 }
