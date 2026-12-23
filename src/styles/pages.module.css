@@ -1,184 +1,186 @@
+/* Section pages */
 .page {
-    padding: clamp(16px, 3vw, 40px) var(--gutter) 0;
+    padding: 0 var(--gutter) clamp(72px, 10vw, 160px);
 }
 
 .heading {
-    margin: 0 0 clamp(24px, 3vw, 44px);
-    font-size: clamp(2.5rem, 5vw, 4rem);
-    font-weight: 300;
-    line-height: 1.05;
+    margin: clamp(8px, 2vw, 32px) 0 clamp(40px, 7vw, 112px) -0.04em;
+    font: 400 clamp(3rem, 15.5vw, 17rem) / 0.86 var(--serif);
+    letter-spacing: -0.03em;
 }
 
-/* Home */
-.hero {
+/* Home: the opening is one screen, with the name set to the full width. */
+.opening {
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-    align-items: center;
-    gap: 24px;
-    height: calc(100vh - 84px);
-    min-height: 480px;
-    max-height: 900px;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: clamp(16px, 2.4vw, 36px);
+    height: calc(100vh - 72px);
+    min-height: max(560px, 47vw);
+    max-height: 72vw;
     padding: 0 var(--gutter);
 }
 
-.name {
-    margin: 0;
-    font-family: var(--caps);
-    font-size: clamp(3.75rem, 8.6vw, 8.5rem);
-    font-weight: 100;
-    line-height: 0.95;
-    color: var(--accent);
+.hang {
+    display: flex;
+    align-items: flex-end;
+    gap: clamp(8px, 0.8vw, 14px);
+    min-height: 0;
 }
 
-.intro {
-    margin: 20px 0 0;
-    color: var(--muted);
-    font-size: 1.375rem;
-}
-
-.art {
+.piece {
     position: relative;
-    height: 100%;
+    flex: none;
+    height: 48%;
+    aspect-ratio: var(--ratio);
 }
 
-.poster,
+.piece:nth-child(3) {
+    height: 100%;
+    margin-left: auto;
+}
+
+.name {
+    /* --fit is the width of "Alison Ray" in this font, in ems. */
+    --fit: 4.02;
+    /* The tail of the y hangs over the painting below. */
+    position: relative;
+    z-index: 1;
+    pointer-events: none;
+    margin: 0 0 0.09em;
+    font: 500 calc((100vw - 2 * var(--gutter)) / var(--fit)) / 0.74 var(--serif);
+    letter-spacing: -0.035em;
+    white-space: nowrap;
+}
+
+.bleed {
+    position: relative;
+    display: block;
+    height: min(100vh, 64vw);
+}
+
+.bleedTitle {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    padding: 16px 28px 0 var(--gutter);
+    background: var(--sky);
+    font: italic 400 clamp(1.75rem, 3.6vw, 3.5rem) / 1.1 var(--serif);
+}
+
+.photos {
+    padding: clamp(28px, 5vw, 80px) var(--gutter) clamp(72px, 9vw, 150px);
+    background: var(--sky);
+}
+
+.photosHead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 32px;
+    margin-bottom: clamp(36px, 5vw, 80px);
+}
+
+.photosHead h2 {
+    margin: 0 0 0 -0.04em;
+    font: 400 clamp(3.5rem, 11vw, 12rem) / 0.9 var(--serif);
+    letter-spacing: -0.03em;
+}
+
+/* About */
+.about {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+    align-items: center;
+    gap: clamp(32px, 5vw, 96px);
+    padding: 0 var(--gutter) clamp(32px, 5vw, 80px);
+}
+
+.about .heading {
+    margin-bottom: clamp(28px, 4vw, 64px);
+    font-size: clamp(4rem, 12vw, 13rem);
+}
+
+.about p {
+    max-width: 34em;
+    margin: 0 0 1em;
+    font-size: 1.25rem;
+}
+
+.about .lede {
+    font: italic 400 clamp(1.625rem, 2.5vw, 2.5rem) / 1.2 var(--serif);
+}
+
 .scene {
+    position: relative;
+    min-height: min(80vh, 60vw);
+}
+
+.scene > * {
     position: absolute;
     inset: 0;
     transition: opacity 0.8s;
 }
 
-.poster {
-    inset: 5% 0 9%;
+/* Lets the light on the floor fade out instead of stopping at the edge. */
+.scene canvas {
+    mask-image: linear-gradient(#000 80%, transparent);
+    -webkit-mask-image: linear-gradient(#000 80%, transparent);
 }
 
 .hidden {
     opacity: 0;
 }
 
-.section {
-    padding: clamp(40px, 6vw, 88px) var(--gutter) 0;
-}
-
-.sectionHead {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 4px 24px;
-    margin-bottom: 24px;
-}
-
-.sectionHead h2 {
-    margin: 0;
-    font-size: 2rem;
-    font-weight: 300;
-    line-height: 1.2;
-}
-
-.sectionHead a {
-    line-height: 44px;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 6px;
-}
-
-/* About */
-.about {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    align-items: center;
-    gap: clamp(32px, 6vw, 96px);
-    padding: clamp(16px, 5vw, 72px) var(--gutter) 0;
-}
-
-.about p {
-    max-width: 60ch;
-    margin: 0 0 28px;
-    font-size: 1.25rem;
-}
-
-.contact {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0 14px;
-    font-size: 1.25rem;
-    line-height: 44px;
-}
-
-.contact a {
-    text-decoration-thickness: 1px;
-    text-decoration-color: var(--muted);
-    text-underline-offset: 6px;
-}
-
-.contact button {
-    height: 44px;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: var(--muted);
-    font: inherit;
-    font-size: 1rem;
-    cursor: pointer;
-}
-
-.contact button:hover {
-    color: var(--ink);
-}
-
-.frame {
-    line-height: 0;
-}
-
 /* Error pages */
 .message {
-    display: grid;
-    gap: 28px;
-    justify-items: start;
-    max-width: 960px;
-    margin: 0 auto;
-    padding: clamp(16px, 4vw, 56px) var(--gutter) 0;
+    padding: clamp(24px, 8vw, 120px) var(--gutter);
 }
 
 .message h1 {
-    margin: 0;
-    font-size: 2.5rem;
-    font-weight: 300;
-    line-height: 1.1;
-}
-
-.message .frame {
-    width: 100%;
+    max-width: 9em;
+    margin: 0 0 32px;
+    font: 400 clamp(3.25rem, 11vw, 11rem) / 0.9 var(--serif);
+    letter-spacing: -0.03em;
 }
 
 @media (max-width: 800px) {
-    .hero {
-        grid-template-columns: minmax(0, 1fr);
+    .opening {
         height: auto;
         min-height: 0;
         max-height: none;
-        padding-top: 20px;
+        gap: 28px;
     }
 
-    .name {
-        font-size: clamp(3.75rem, 19vw, 7rem);
+    .hang {
+        flex-wrap: wrap;
+        gap: 12px;
     }
 
-    .intro {
-        margin-top: 10px;
-    }
-
-    .art {
+    .piece {
+        flex: var(--ratio) 1 0;
+        min-width: 30%;
         height: auto;
-        aspect-ratio: 1213 / 1536;
     }
 
-    .poster {
-        inset: 0;
+    .piece:nth-child(3) {
+        flex: none;
+        order: -1;
+        width: 83%;
+        height: auto;
+    }
+
+    .bleed {
+        height: 118vw;
     }
 
     .about {
         grid-template-columns: minmax(0, 1fr);
+    }
+
+    .scene {
+        min-height: 0;
+        margin: 0 calc(-1 * var(--gutter));
+        aspect-ratio: 16 / 9;
     }
 }

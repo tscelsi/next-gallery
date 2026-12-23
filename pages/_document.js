@@ -1,7 +1,6 @@
 import * as React from 'react';
 import Document, { Html, Head, Main, NextScript } from 'next/document';
 import createEmotionServer from '@emotion/server/create-instance';
-import { colourModeScript } from '../src/components/Theme';
 import createEmotionCache from '../src/utils/createEmotionCache';
 
 export default class MyDocument extends Document {
@@ -12,8 +11,7 @@ export default class MyDocument extends Document {
           <link rel="shortcut icon" href="/alison_favicon.ico" />
           <link rel="preconnect" href="https://fonts.googleapis.com" />
           <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-          <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@300;400;500&family=Alegreya+Sans+SC:wght@100;300&display=swap" rel="stylesheet" />
-          <script dangerouslySetInnerHTML={{ __html: colourModeScript }} />
+          <link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;1,400;1,500&family=Alegreya+Sans:wght@400;500&display=swap" rel="stylesheet" />
           {/* Inject MUI styles first to match with the prepend: true configuration. */}
           {this.props.emotionStyleTags}
         </Head>

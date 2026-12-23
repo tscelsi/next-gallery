@@ -5,9 +5,11 @@ import styles from './Layout.module.css';
 export default function Footer() {
     return (
         <footer className={styles.footer}>
-            <span>Alison Ray</span>
-            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-            <a href={PHONE_HREF}>{PHONE}</a>
+            <p><a className={styles.email} href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+            <p className={styles.details}>
+                Alison Ray<br />
+                <a href={PHONE_HREF}>{PHONE}</a>
+            </p>
         </footer>
     )
 }
