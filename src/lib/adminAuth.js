@@ -4,7 +4,7 @@ import crypto from 'crypto';
 
 const COOKIE = 'gallery_admin';
 const SESSION_SECONDS = 60 * 60 * 24 * 180;
-const MIN_PASSWORD_LENGTH = 10;
+export const MIN_PASSWORD_LENGTH = 10;
 const MAX_ATTEMPTS = 10;
 const ATTEMPT_WINDOW_MS = 15 * 60 * 1000;
 
@@ -12,6 +12,7 @@ const attempts = new Map();
 let cachedKey;
 
 const password = () => process.env.ADMIN_PASSWORD || '';
+export const hasPassword = () => Boolean(password());
 export const isPasswordReady = () => password().length >= MIN_PASSWORD_LENGTH;
 
 const signingKey = () => {
