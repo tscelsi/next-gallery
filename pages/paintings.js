@@ -1,7 +1,7 @@
 import React from 'react'
 import Head from 'next/head';
 import { getGallery, REVALIDATE_SECONDS } from "../src/lib/gallery";
-import Gallery, { paintingCaption } from "../src/components/Gallery";
+import Gallery from "../src/components/Gallery";
 import styles from "../src/styles/pages.module.css";
 
 export async function getStaticProps() {
@@ -16,7 +16,7 @@ export default function Painting({ paintings }) {
                 <title>Paintings by Alison Ray</title>
             </Head>
             <h1 className={styles.heading}>Paintings</h1>
-            <Gallery items={paintings} renderCaption={paintingCaption} eager={3} />
+            <Gallery items={paintings} eager={4} />
         </div>
     )
 }

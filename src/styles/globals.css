@@ -1,51 +1,75 @@
-:root {
-    color-scheme: light;
-    --bg: #f8f7f8;
-    --ink: #2b333b;
-    --muted: #5f6a75;
-    --line: #dddde0;
-    --accent: #3a444e;
-    --sold: #c0392b;
-    --gutter: clamp(20px, 4vw, 64px);
+/* Everything visual hangs off .site, so the admin at /admin is left alone. */
+.site {
+    --yellow: #fbd45b;
+    --sky: #9fcfe6;
+    --red: #e9583f;
+    --night: #000;
+
+    --bg: var(--yellow);
+    --ink: #161310;
+    --gutter: clamp(18px, 2.4vw, 44px);
+    --serif: 'Alegreya', Georgia, serif;
     --sans: 'Alegreya Sans', 'Segoe UI', sans-serif;
-    --caps: 'Alegreya Sans SC', 'Alegreya Sans', 'Segoe UI', sans-serif;
-}
 
-:root[data-theme='dark'] {
-    color-scheme: dark;
-    --bg: #000;
-    --ink: #ece7e0;
-    --muted: #a39b90;
-    --line: #2a2723;
-    --accent: #ffcd8f;
-    --sold: #e8705f;
-}
-
-/* html prefix: outranks the body colours MUI's CssBaseline injects. */
-html body {
-    margin: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
     background: var(--bg);
     color: var(--ink);
-    font-family: var(--sans);
-    font-size: 1.125rem;
-    font-weight: 400;
-    line-height: 1.55;
-    letter-spacing: 0;
+    color-scheme: light;
+    font: 400 1.125rem/1.45 var(--sans);
+    -webkit-font-smoothing: antialiased;
 }
 
-a {
+.site[data-colour='sky'] {
+    --bg: var(--sky);
+}
+
+.site[data-colour='red'] {
+    --bg: var(--red);
+}
+
+.site[data-colour='night'] {
+    --bg: var(--night);
+    --ink: #f4f1ea;
+    color-scheme: dark;
+}
+
+.site *,
+.site *::before,
+.site *::after {
+    box-sizing: border-box;
+}
+
+.site main {
+    flex: 1;
+}
+
+.site a {
     color: inherit;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
 }
 
-:focus-visible {
-    outline: 2px solid var(--accent);
+.site button {
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.site :focus-visible {
+    outline: 2px solid var(--ink);
     outline-offset: 4px;
 }
 
+body {
+    margin: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
+    .site *,
+    .site *::before,
+    .site *::after {
         animation: none !important;
         transition: none !important;
     }

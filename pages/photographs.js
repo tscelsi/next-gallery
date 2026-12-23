@@ -1,7 +1,7 @@
 import React from 'react'
 import Head from 'next/head';
 import { getGallery, REVALIDATE_SECONDS } from "../src/lib/gallery";
-import Gallery, { photoCaption } from "../src/components/Gallery";
+import Gallery from "../src/components/Gallery";
 import styles from "../src/styles/pages.module.css";
 
 export async function getStaticProps() {
@@ -16,7 +16,7 @@ export default function Photography({ photos }) {
                 <title>Photographs by Alison Ray</title>
             </Head>
             <h1 className={styles.heading}>Photographs</h1>
-            <Gallery items={photos} renderCaption={photoCaption} rowHeight="clamp(200px, 21vw, 310px)" eager={3} />
+            <Gallery items={photos} columns="three" eager={4} />
         </div>
     )
 }

@@ -1,28 +1,33 @@
 import React from 'react'
-import Image from 'next/image';
-import CloseIcon from '@mui/icons-material/Close';
-import ArrowBackIcon from '@mui/icons-material/ArrowBack';
-import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
+import Picture, { ratioOf } from './Picture';
+import { EMAIL } from '../contact';
 import styles from './Gallery.module.css';
 
-const ratioOf = ({ imageProps, imgWidth, imgHeight }) =>
-    (imageProps?.width || imgWidth) / (imageProps?.height || imgHeight) || 1;
+const capitalise = (text) => text.charAt(0).toUpperCase() + text.slice(1);
 
-function Picture({ item, ...props }) {
-    const { src, blurDataURL } = item.imageProps ?? item;
+function Caption({ item, full = false }) {
+    // Only paintings have a sale status.
+    const isPainting = item.forSale !== undefined;
+    const medium = [item.paint, item.material].filter(Boolean).join(" on ");
+    const size = item.width && item.height ? `${item.width} × ${item.height} cm` : "";
+    const price = item.price ? `$${item.price}` : "For sale";
     return (
-        <Image
-            layout="fill"
-            src={src}
-            alt={item.title}
-            blurDataURL={blurDataURL}
-            placeholder={blurDataURL ? "blur" : "empty"}
-            {...props}
-        />
+        <>
+            <p className={styles.title}>{item.title}</p>
+            {item.date && <p>{item.date}</p>}
+            {full && item.description && <p>{item.description}</p>}
+            {full && medium && <p>{capitalise(medium)}</p>}
+            {full && size && <p>{size}</p>}
+            {isPainting && item.forSale && <p>{item.sold ? "Sold" : price}</p>}
+            {full && isPainting && !item.forSale && <p>Not for sale</p>}
+            {full && isPainting && item.forSale && !item.sold && (
+                <a className={styles.enquire} href={`mailto:${EMAIL}?subject=${encodeURIComponent(item.title)}`}>Enquire</a>
+            )}
+        </>
     )
 }
 
-function Viewer({ items, index, onChange, onClose, renderCaption }) {
+function Viewer({ items, index, onChange, onClose }) {
     const ref = React.useRef(null);
     const item = items[index];
     const step = (by) => onChange((index + by + items.length) % items.length);
@@ -54,78 +59,36 @@ function Viewer({ items, index, onChange, onClose, renderCaption }) {
         >
             <div className={styles.bar}>
                 {items.length > 1 && <>
-                    <button type="button" aria-label="Previous" onClick={() => step(-1)}><ArrowBackIcon /></button>
-                    <button type="button" aria-label="Next" onClick={() => step(1)}><ArrowForwardIcon /></button>
+                    <button type="button" onClick={() => step(-1)}>Previous</button>
+                    <button type="button" onClick={() => step(1)}>Next</button>
                 </>}
-                <button type="button" aria-label="Close" onClick={onClose}><CloseIcon /></button>
+                <button type="button" onClick={onClose}>Close</button>
             </div>
             <div className={styles.stage}>
-                <Picture key={item.key ?? index} item={item} objectFit="contain" sizes="100vw" quality={90} placeholder="empty" priority />
+                <Picture key={item.key ?? index} item={item} objectFit="contain" sizes="(max-width: 800px) 100vw, 75vw" quality={90} placeholder="empty" priority />
             </div>
-            <div className={styles.caption} aria-live="polite">{renderCaption(item)}</div>
+            <div className={styles.details} aria-live="polite"><Caption item={item} full /></div>
         </dialog>
     )
 }
 
-export default function Gallery({ items, renderCaption, renderThumbCaption = renderCaption, rowHeight = "clamp(240px, 25vw, 360px)", compact = false, eager = 0 }) {
+export default function Gallery({ items, columns = "four", eager = 0 }) {
     const [current, setCurrent] = React.useState(null);
     return (
         <>
-            <ul className={compact ? `${styles.rows} ${styles.compact}` : styles.rows} style={{ "--row": rowHeight }}>
+            <ul className={`${styles.wall} ${styles[columns]}`}>
                 {items.map((item, idx) => (
-                    <li key={item.key ?? idx} className={styles.item} style={{ "--ratio": ratioOf(item) }}>
-                        <button type="button" className={styles.open} aria-label={`View ${item.title}`} onClick={() => setCurrent(idx)}>
-                            <Picture
-                                item={item}
-                                sizes={compact ? "(max-width: 700px) 60vw, 33vw" : "(max-width: 700px) 100vw, 45vw"}
-                                priority={idx < eager}
-                            />
+                    <li key={item.key ?? idx}>
+                        <button type="button" className={styles.open} style={{ "--ratio": ratioOf(item) }} aria-label={`View ${item.title}`} onClick={() => setCurrent(idx)}>
+                            <Picture item={item} sizes="(max-width: 700px) 50vw, 33vw" priority={idx < eager} />
                         </button>
-                        <div className={styles.caption}>{renderThumbCaption(item)}</div>
+                        <div className={styles.caption}><Caption item={item} /></div>
                     </li>
                 ))}
             </ul>
             {current !== null && items[current] && (
-                <Viewer
-                    items={items}
-                    index={current}
-                    onChange={setCurrent}
-                    onClose={() => setCurrent(null)}
-                    renderCaption={renderCaption}
-                />
+                <Viewer items={items} index={current} onChange={setCurrent} onClose={() => setCurrent(null)} />
             )}
-        </>
-    )
-}
-
-const capitalise = (text) => text.charAt(0).toUpperCase() + text.slice(1);
-
-export function paintingCaption(p) {
-    const medium = [p.paint, p.material].filter(Boolean).join(" on ");
-    const size = p.width && p.height ? `${p.width} × ${p.height} cm` : "";
-    const details = [medium && capitalise(medium), size].filter(Boolean).join(", ");
-    const sold = p.forSale && p.sold;
-    return (
-        <>
-            <p><span className={styles.title}>{p.title}</span>{p.date && <span className={styles.muted}> {p.date}</span>}</p>
-            {details && <p className={styles.muted}>{details}</p>}
-            <p className={sold ? `${styles.muted} ${styles.sold}` : p.forSale ? undefined : styles.muted}>
-                {sold ? "Sold" : p.forSale ? (p.price ? `$${p.price}` : "For sale") : "Not for sale"}
-            </p>
-            {p.description && <p className={styles.muted}>{p.description}</p>}
-        </>
-    )
-}
-
-export function shortCaption(item) {
-    return <p><span className={styles.title}>{item.title}</span>{item.date && <span className={styles.muted}> {item.date}</span>}</p>
-}
-
-export function photoCaption(p) {
-    return (
-        <>
-            <p className={styles.title}>{p.title}</p>
-            {p.description && <p className={styles.muted}>{p.description}</p>}
         </>
     )
 }

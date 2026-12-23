@@ -1,7 +1,6 @@
 import React from 'react'
 import NextLink from 'next/link';
 import { useRouter } from 'next/router';
-import DarkLightModeButton from './DarkLightModeButton';
 import styles from './Layout.module.css';
 
 const LINKS = [
@@ -14,7 +13,7 @@ export default function NavBar() {
     const { pathname } = useRouter();
     return (
         <header className={styles.header}>
-            {/* The home page already carries the name at full size. */}
+            {/* The home page already carries the name at full width. */}
             {pathname !== "/" && <NextLink href="/"><a className={styles.wordmark}>Alison Ray</a></NextLink>}
             <nav className={styles.nav} aria-label="Main">
                 {LINKS.map(({ href, label }) => (
@@ -22,7 +21,6 @@ export default function NavBar() {
                         <a aria-current={pathname === href ? "page" : undefined}>{label}</a>
                     </NextLink>
                 ))}
-                <DarkLightModeButton />
             </nav>
         </header>
     )
